@@ -7,7 +7,7 @@ static_sites:
       repo: ElanHasson/1755531780593
       branch: main
       deploy_on_push: true
-    build_command: npm run build && npm run export
+    build_command: npm ci && npm run build
     output_dir: out
     routes:
       - path: /
