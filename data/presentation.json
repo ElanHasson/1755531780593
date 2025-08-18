@@ -1,0 +1,202 @@
+{
+  "metadata": {
+    "title": "How devcontainers change your flow",
+    "description": "A 10-minute webinar about How devcontainers change your flow",
+    "author": "Webinar Maker Pro",
+    "domain": "technical",
+    "duration": 600,
+    "created": "2025-08-18T15:38:39.229Z",
+    "version": "1.0.0",
+    "language": "en-US",
+    "theme": {
+      "primaryColor": "#2563eb",
+      "secondaryColor": "#1e40af",
+      "fontFamily": "Inter, system-ui, sans-serif",
+      "codeTheme": "github"
+    }
+  },
+  "slides": [
+    {
+      "id": "s1",
+      "content": {
+        "type": "title",
+        "title": "The 60-Second Pitch: Why Devcontainers Change Your Flow",
+        "subtitle": "An AI-Generated Presentation",
+        "presenter": "Webinar Maker Pro",
+        "date": "2025-08-18"
+      },
+      "speakerNotes": "[Speaking clearly and professionally] <prosody rate=\"1.0\">\nTiming guide (60s)\n0–10s: Hook with a quick pain point... “Who’s lost hours to setup?” Show a repo and the ‘Reopen in Container’ action... Emphasize under-a-minute start.\n10–35s: Define devcontainers succinctly: environment-as-code... Mention components: Docker image + devcontainer.json controlling extensions, settings, tasks, ports; optional services via docker-compose... Name tools: VS Code Dev Containers, GitHub Codespaces, and JetBrains Gateway support.\n35–50s: Benefits rapid-fire: onboarding goes from hours to minutes; identical stack across laptop/CI/cloud; isolation prevents version conflicts; fast context switching; reproducible by design... NOTE prebuilds can warm caches for instant starts.\n50–60s: Set expectations for the session: we’ll create a devcontainer, add a service, run tasks, and compare local vs... cloud... Call out incremental adoption (start with just a base image)... Optional NOTE: security best practices (non-root, least privilege) and secrets via env/secret store—details later.\n</prosody>",
+      "duration": 1,
+      "transition": "fade",
+      "componentPath": "./components/slides/Slide_s1.tsx",
+      "audioPath": "/audio/slide-s1.mp3"
+    },
+    {
+      "id": "s2",
+      "content": {
+        "type": "bullets",
+        "title": "Anatomy of a Dev Container: devcontainer.json, Features, and Compose",
+        "bullets": [
+          "Title: Anatomy of a Dev Container: devcontainer.json, Features, and Compose",
+          "Let’s pull apart the anatomy of a dev container and see how it changes your flow.",
+          "At the center is devcontainer.json, a small file in .devcontainer that declares your environment as code. Think of it as the contract for your project’s dev experience. You define the base runtime with either an image or a build (using a Dockerfile). Then you describe behavior: forwardPorts for previews, postCreateCommand to bootstrap tools or install dependencies, remoteUser to avoid root, and customizations so the editor opens with the right extensions and settings. You “Open Folder in Container,” and everyone lands in the same, reproducible setup—no more snowflake laptops.",
+          "Features are plug-and-play capabilities you list under features. Instead of hand-writing install scripts, you drop in prebuilt building blocks—like Node.js with a specific version, GitHub CLI, or Docker-in-Docker—often with options. Features run during build, cache well, and are easy to pin, so upgrades are deliberate. This keeps your dev image lean, predictable, and fast to spin up.",
+          "When your app needs more than one service—say a web API plus a database—Compose completes the picture. In devcontainer.json you reference your dockerComposeFile and point to the primary service you’ll develop in. Compose brings up the whole stack: your app container plus dependencies like Postgres or Redis. Ports are forwarded for you, data can persist via volumes, and tearing down the stack resets it back to a clean slate. You focus on coding; Compose handles the orchestration.",
+          "How does this change your flow? Onboarding becomes: clone, open, code. Context switching is painless—each project carries its own tools and versions. Team consistency improves, and parity with CI increases because everyone builds against the same container definition. And whether you run locally or in Codespaces, the experience is identical.",
+          "Quick mental model: devcontainer.json defines behavior and editor experience, Features add capabilities, and Compose brings along the rest of your stack. That’s your portable, repeatable dev environment in one folder."
+        ],
+        "numbered": false
+      },
+      "speakerNotes": "[Speaking clearly and professionally] <prosody rate=\"1.0\">\n- Visual: Show .devcontainer/ with devcontainer.json (and docker-compose.yml if present).\n- Call out core devcontainer.json keys:\n  - image or build (Dockerfile) to define the base\n  - features for plug-in tools (versions, options)\n  - postCreateCommand for bootstrapping\n  - forwardPorts for web/app previews\n  - remoteUser to avoid root and fix permissions\n  - customizations for editor extensions/settings\n- Emphasize reproducibility: everyone gets the same runtime, tools, and editor config.\n- Features talking points:\n  - Prebuilt, versioned, cached; replace custom install scripts\n  - Keep base slim; pin versions to avoid drift\n  - Avoid putting secrets in features or Dockerfile\n- Compose talking points:\n  - devcontainer.json references dockerComposeFile and names the primary service\n  - Compose starts app + dependencies (DB/cache/message broker)\n  - Use volumes for persistent data; teardown resets clean state\n  - Forwarded ports enable instant local previews\n- Flow change comparisons:\n  - Old: readme steps, conflicts, hidden machine state\n  - New: clone → Open in Container → consistent tools and services\n  - Better CI parity; easier PR review and Codespaces handoff\n- Tips:\n  - One project per container definition; switch projects without polluting host\n  - Keep features minimal; only what the repo needs\n- Optional demo cue (30s): Open a repo → Command Palette → Reopen in Container; show ports and installed extensions\n- Time check: move briskly; close with the mental model: devcontainer.json = behavior, Features = capabilities, Compose = the stack.\n</prosody>",
+      "duration": 2,
+      "transition": "fade",
+      "componentPath": "./components/slides/Slide_s2.tsx",
+      "audioPath": "/audio/slide-s2.mp3"
+    },
+    {
+      "id": "s3",
+      "content": {
+        "type": "bullets",
+        "title": "Live Build: From Repo to Ready-to-Code (prebuilds + lifecycle hooks)",
+        "bullets": [
+          "Live Build: From Repo to Ready-to-Code (prebuilds + lifecycle hooks)",
+          "Today we’ll go from a cold repo to ready-to-code in seconds using devcontainers, prebuilds, and lifecycle hooks.",
+          "Step 1 — Start from a repo that defines its environment",
+          "I’m opening a repository that contains a .devcontainer folder. Here’s the devcontainer.json we’ll use:",
+          ".devcontainer/devcontainer.json",
+          "{",
+          "  \"name\": \"web-api\",",
+          "  \"build\": { \"dockerfile\": \"Dockerfile\" },",
+          "  \"features\": {",
+          "    \"ghcr.io/devcontainers/features/node:1\": { \"version\": \"20\" }",
+          "  },",
+          "  \"forwardPorts\": [3000],",
+          "  \"customizations\": {",
+          "    \"vscode\": { \"extensions\": [\"dbaeumer.vscode-eslint\"] }",
+          "  },",
+          "  \"postCreateCommand\": \"npm ci\",",
+          "  \"postStartCommand\": \"npm run dev\",",
+          "  \"postAttachCommand\": \"echo Ready to code\"",
+          "}",
+          "- postCreateCommand installs dependencies once when the container is created.",
+          "- postStartCommand launches the dev server every time the container starts.",
+          "- postAttachCommand runs after the editor attaches (great for quick tips).",
+          "Step 2 — Prebuilds remove the wait",
+          "I’ve enabled a prebuild for the main branch. That means the container image and post-create setup (like npm ci) are done ahead of time on fresh commits. When I start the workspace, only the quick postStart and postAttach steps run.",
+          "Step 3 — Live open",
+          "I’ll open the workspace now. Notice: no local setup, no dotfile juggling. The environment comes up with Node 20, ESLint ready, and our port forwarded.",
+          "In the terminal I can verify:",
+          "- node -v  → shows Node 20",
+          "- The dev server is already running (postStart did that) and port 3000 is forwarded.",
+          "- Hitting the health endpoint returns OK.",
+          "Step 4 — Why this changes your flow",
+          "- Zero-setup onboarding: new contributors are productive in minutes.",
+          "- Consistency: the environment is encoded as code, eliminating “works on my machine.”",
+          "- Speed: prebuilds cache the heavy lifting; hooks automate the rest.",
+          "- Confidence: what you code locally mirrors CI/CD.",
+          "Takeaway",
+          "Define the environment once in devcontainer.json, push it, prebuild it, and let lifecycle hooks do the repetitive work. Your repo becomes the runtime: open, code, ship."
+        ],
+        "numbered": false
+      },
+      "speakerNotes": "[Speaking clearly and professionally] <prosody rate=\"1.0\">\nAudience: Experienced developers; 3-minute live demo.\n\nPrep (before going live):\n- Repo has .devcontainer/devcontainer.json and a Dockerfile... The app exposes port 3000 with a /health route.\n- GitHub Codespaces (or your chosen provider) prebuild is enabled for the main branch... Ensure a recent prebuild exists.\n- Verify postCreateCommand installs dependencies quickly (use npm ci)... Ensure postStartCommand runs a fast dev server (npm run dev) that starts within a couple seconds.\n- Confirm VS Code extension list is small to avoid long initial installs.\n\nTimeline and actions:\n[00:00–00:20] Hook and context\n- Say: \"We’ll go from repo to ready-to-code in seconds using devcontainers, prebuilds, and lifecycle hooks.\"\n- Briefly mention that everything is defined in .devcontainer.\n\n[00:20–01:00] Show the config\n- Open .devcontainer/devcontainer.json and highlight:\n  - features → Node 20\n  - forwardPorts → 3000\n  - customizations.vscode.extensions → ESLint\n  - postCreateCommand → npm ci (runs once at create)\n  - postStartCommand → npm run dev (each start)\n  - postAttachCommand → message\n- Narrate: \"Hooks automate the boring setup; features pin toolchains.\"\n\n[01:00–02:10] Launch from prebuild\n- Action: Click \"Create Codespace\" (or run: gh codespace create -r <org/repo> -b main)... Don’t narrate every click; focus on outcomes.\n- While it opens, say: \"Prebuilds bake the devcontainer image and post-create steps on every push, so startup skips the heavy work.\"\n- On attach, point out:\n  - Terminal shows postAttach message.\n  - Ports panel shows 3000 forwarded.\n  - ESLint is installed (Problems panel shows linting working if applicable).\n- In terminal:\n  - Run: node -v (expect v20.x)\n  - Run: curl -s localhost:3000/health (expect OK or JSON)\n  - Optionally: ps aux | grep node to show dev server running (from postStart).\n\n[02:10–02:45] Connect to the why\n- Say:\n  - \"Onboarding time goes from hours to minutes.\"\n  - \"No machine drift—everyone builds and runs the same container.\"\n  - \"Prebuilds handle the heavy lift; hooks handle the last mile on start/attach.\"\n\n[02:45–03:00] Close and CTA\n- Say: \"Define it once in devcontainer.json, enable prebuilds, and let lifecycle hooks keep you in flow... Next we’ll extend this with a database service and seed data in postCreate.\"\n\nFallbacks/contingencies:\n- If prebuild didn’t trigger and build starts: Narrate the difference—\"This is the one-time cost prebuilds avoid... In a prebuilt branch, we’d be open and coding now.\"\n- If port forwarding is slow: run npm run dev manually to show postStart equivalence... Then refresh ports panel.\n- If ESLint extension didn’t install: show that customizations.vscode.extensions includes it and say it installs on first attach; continue demo.\n\nNotes on accuracy:\n- Keep claims precise: Prebuilds precompute the devcontainer image and typically execute post-create setup so startup only needs postStart/postAttach.\n- Recommend npm ci over npm install for reproducible, faster installs.\n- Avoid long-running tasks in postStart; reserve them for postCreate to benefit from prebuild caching.\n</prosody>",
+      "duration": 3,
+      "transition": "fade",
+      "componentPath": "./components/slides/Slide_s3.tsx",
+      "audioPath": "/audio/slide-s3.mp3"
+    },
+    {
+      "id": "s4",
+      "content": {
+        "type": "bullets",
+        "title": "Best Practices and Pitfalls: Fast, Safe, and Parity-Driven Dev",
+        "bullets": [
+          "Title: Best Practices and Pitfalls: Fast, Safe, and Parity-Driven Dev",
+          "Duration: 3 minutes",
+          "In three minutes, here’s how devcontainers change your flow—while keeping you fast, safe, and in parity with CI and prod.",
+          "What devcontainers give you",
+          "- Your entire dev environment as code: base image, tools, runtimes, services, editor settings, and tasks.",
+          "- Predictable onboarding: clone, reopen in container, and you’re productive in minutes.",
+          "- Parity: the same image and services locally, in CI, and in the cloud (e.g., Codespaces).",
+          "Best practices for speed",
+          "- Prebuild your devcontainer: build and cache images in CI or Codespaces so developers start instantly.",
+          "- Slim your image: pin a minimal base (e.g., distro+language), add tools via Features, remove build deps in final stage.",
+          "- Cache smartly: use BuildKit caches for package managers; mount per-language caches to speed rebuilds.",
+          "- Avoid rebuild churn: COPY only what’s needed for installs; put rarely changed steps first.",
+          "Best practices for safety",
+          "- Run as a non-root user; drop unnecessary capabilities; avoid privileged containers.",
+          "- Keep secrets out of images; use devcontainer secrets or your platform’s secret store.",
+          "- Lock versions: pin base image digests and tool versions to prevent surprise drift.",
+          "Best practices for parity",
+          "- Align with CI: use the same base image and language versions; share the Dockerfile across dev and CI when possible.",
+          "- Mirror services with Compose: same versions, ports, and health checks as prod-like.",
+          "- Encode workflows as tasks: lint, test, build commands defined in devcontainer.json so everyone runs the same steps.",
+          "Best practices for usability",
+          "- Automate bootstrap: postCreateCommand to install deps; postStart for lightweight setup; keep idempotent.",
+          "- Document quickstart: one-liner in README; include sample env files and seed scripts.",
+          "- Handle permissions: set container user/UID to match host to avoid file ownership issues.",
+          "Common pitfalls to avoid",
+          "- Bloated images that take minutes to build; trim layers and tools you don’t need daily.",
+          "- Unpinned versions; today’s green build, tomorrow’s mystery failure.",
+          "- Abusing privileged docker-from-docker; prefer features or remote Docker with care.",
+          "- Rebuild-on-edit Dockerfiles; structure layers to maximize cache hits.",
+          "- Architecture mismatches on Apple Silicon; use multi-arch images or align platform explicitly.",
+          "- Leaking secrets via env files checked into git.",
+          "Quick checklist",
+          "- Pin base image and tool versions.",
+          "- Prebuild the image.",
+          "- Non-root user and least privilege.",
+          "- Compose for services with health checks.",
+          "- Tasks + postCreateCommand for repeatable workflows.",
+          "- Test the devcontainer in CI using the same config.",
+          "Takeaway: Treat your dev environment like code. When your container matches CI and services, you get speed, safety, and true parity—without the “works on my machine” tax."
+        ],
+        "numbered": false
+      },
+      "speakerNotes": "[Speaking clearly and professionally] <prosody rate=\"1.0\">\n[0:00] Hook: We’ll speed-run how devcontainers make you faster and safer, and how to keep local, CI, and prod aligned... Emphasize outcomes: minutes to onboard, fewer environment bugs, consistent builds.\n\n[0:20] Define devcontainer: A repo-scoped .devcontainer folder with devcontainer.json, Dockerfile or image, Features, and optional docker-compose for services... Works in VS Code, Codespaces, and other editors that support the spec.\n\n[0:40] Speed practices: 1) Prebuilds: In GitHub Codespaces enable Prebuilds; in self-hosted CI push tagged dev images to a registry... 2) Slim images: choose minimal distro (e.g., debian-slim or distroless for runtime layers), add tools via Features instead of bespoke shell... 3) Caching: Use BuildKit cache mounts for npm/pnpm/pip/maven/gradle to avoid reinstalling on every build... 4) Layering: Put slow, rarely changed install steps before COPY of source to maximize cache hits.\n\n[1:15] Safety practices: Run as non-root (containerUser/remoteUser)... Avoid privileged and host Docker socket unless absolutely necessary; if needed, prefer a vetted Feature (docker-in-docker) and document tradeoffs... Secrets via platform secrets (Codespaces/Dev Container Secrets) or local environment, never baked into images or committed files... Pin versions and optionally use image digests for base image stability.\n\n[1:45] Parity practices: Reuse the same Dockerfile or base image in CI jobs... Use containerEnv/buildArgs to align flags (e.g., Node, Python versions)... Service parity with docker-compose: same DB/queue versions and ports; include healthchecks so dev tasks wait until ready... Seed scripts for realistic data; keep volumes ephemeral for services, persistent for source.\n\n[2:10] Usability: postCreateCommand installs deps and sets up tools; keep idempotent... postStart for lightweight tasks only... Define common tasks (test, lint, db:reset) in devcontainer.json or editor tasks so every dev runs the same commands... Match UID/GID with container user to avoid permission issues on bind mounts.\n\n[2:30] Pitfalls: Bloated images and unpinned versions cause slow starts and flakiness... Privileged containers increase risk... Rebuild-on-every-save because of poor Docker layering; fix COPY order... Architecture issues on Apple Silicon—choose multi-arch images or set platform intentionally... Secrets leakage via committed .env files—use .env.sample and gitignore.\n\n[2:50] Close with checklist recap and CTA: commit a minimal devcontainer.json, enable prebuilds, and add 2–3 tasks... Outcome: faster onboarding, safer changes, and CI/prod parity that eliminates “works on my machine.”\n</prosody>",
+      "duration": 3,
+      "transition": "fade",
+      "componentPath": "./components/slides/Slide_s4.tsx",
+      "audioPath": "/audio/slide-s4.mp3"
+    },
+    {
+      "id": "s5",
+      "content": {
+        "type": "bullets",
+        "title": "What’s Next: Trends, Team Rollout Checklist, and Call to Action",
+        "bullets": [
+          "What’s Next: Trends, Team Rollout Checklist, and Call to Action",
+          "Trends to watch (fast):",
+          "- Ephemeral, cloud-backed dev: prebuilds and Codespaces-style spin-ups slash time-to-first-commit.",
+          "- Security and policy baked in: signed base images, SBOMs, and policy-as-code for dev images.",
+          "- Heavier workloads in containers: GPUs for AI/ML, databases and services as sidecars.",
+          "Team rollout checklist:",
+          "- Standard base image + devcontainer Features; lock versions and extensions.",
+          "- Define services (DB, cache) in compose; seed data scripts.",
+          "- Secrets strategy (env files/secret store), no secrets in git.",
+          "- Enable prebuilds; align CI with the devcontainer.",
+          "- Add onboarding docs, Make/Task targets, and a support channel.",
+          "- Pilot with 1–2 repos; measure time-to-first-PR and env-issue rate.",
+          "Call to action:",
+          "- This week: open a PR adding /.devcontainer to one repo using the team template.",
+          "- Next sprint: enable prebuilds, run a 30‑min enablement session, and track metrics.",
+          "- Share feedback; we’ll iterate the template and roll out org-wide."
+        ],
+        "numbered": false
+      },
+      "speakerNotes": "[Speaking clearly and professionally] <prosody rate=\"1.0\">\n0:00–0:20 Trends\n- Emphasize shift to ephemeral/cloud dev: prebuilds, instant environments, less waiting.\n- NOTE security trend: signed images, SBOMs, policy-as-code guardrails baked into dev images.\n- Mention AI/ML and service-rich stacks running locally via containers, including GPUs when needed.\n\n0:20–0:40 Rollout checklist\n- Start with one standard base image + curated Features and extensions to avoid drift.\n- Specify dependent services via docker-compose; include seed data scripts for reproducibility.\n- Clarify secrets handling (env files, secret store) and never commit secrets.\n- Turn on prebuilds to cut cold-start times; ensure CI uses the devcontainer for parity.\n- Provide quickstart docs and common commands (Make/Task)... Create a Slack/Teams channel for help.\n- Pilot on 1–2 repos; measure time-to-first-PR and environment-issue tickets.\n\n0:40–1:00 Call to action\n- Action: raise a PR adding /.devcontainer from our template to one repo this week.\n- Next sprint: enable prebuilds and run a short enablement session.\n- We’ll review metrics, collect feedback, and expand rollout... Resources and template links will follow in email.\n</prosody>",
+      "duration": 1,
+      "transition": "fade",
+      "voice": {
+        "emotion": "friendly",
+        "pace": "slow"
+      },
+      "componentPath": "./components/slides/Slide_s5.tsx",
+      "audioPath": "/audio/slide-s5.mp3"
+    }
+  ],
+  "transitions": {
+    "default": "fade",
+    "duration": 500
+  }
+}

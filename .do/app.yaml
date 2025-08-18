@@ -1,0 +1,14 @@
+# DigitalOcean App Platform Spec
+name: 1755531780593
+region: nyc
+static_sites:
+  - name: presentation
+    github:
+      repo: ElanHasson/1755531780593
+      branch: main
+      deploy_on_push: true
+    build_command: npm run build && npm run export
+    output_dir: out
+    routes:
+      - path: /
+    environment_slug: node-js
