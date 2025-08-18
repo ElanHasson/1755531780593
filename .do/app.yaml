@@ -1,5 +1,5 @@
 # DigitalOcean App Platform Spec
-name: 1755531780593
+name: "webinar-1755531780593"
 region: nyc
 static_sites:
   - name: presentation
