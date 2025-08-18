@@ -5,7 +5,7 @@ export default function Slide() {
       <ul>
         <li>Title: Best Practices and Pitfalls: Fast, Safe, and Parity-Driven Dev</li>
         <li>Duration: 3 minutes</li>
-        <li>In three minutes, here’s how devcontainers change your flow—while keeping you fast, safe, and in parity with CI and prod.</li>
+        <li>In three minutes, here’s how devcontainers change your flow-while keeping you fast, safe, and in parity with CI and prod.</li>
         <li>What devcontainers give you</li>
         <li>- Your entire dev environment as code: base image, tools, runtimes, services, editor settings, and tasks.</li>
         <li>- Predictable onboarding: clone, reopen in container, and you’re productive in minutes.</li>
@@ -41,7 +41,7 @@ export default function Slide() {
         <li>- Compose for services with health checks.</li>
         <li>- Tasks + postCreateCommand for repeatable workflows.</li>
         <li>- Test the devcontainer in CI using the same config.</li>
-        <li>Takeaway: Treat your dev environment like code. When your container matches CI and services, you get speed, safety, and true parity—without the “works on my machine” tax.</li>
+        <li>Takeaway: Treat your dev environment like code. When your container matches CI and services, you get speed, safety, and true parity-without the “works on my machine” tax.</li>
       </ul>
     </div>
   );
